@@ -7,6 +7,22 @@ export type TeaVariety = {
   notes: string;
 };
 
+export function parseTimeToSeconds(time: string): number {
+  const secMatch = time.match(/(\d+)\s*sec/);
+  if (secMatch) return parseInt(secMatch[1]);
+
+  const rangeMatch = time.match(/(\d+)[–\-](\d+)\s*min/);
+  if (rangeMatch) {
+    const avg = (parseInt(rangeMatch[1]) + parseInt(rangeMatch[2])) / 2;
+    return Math.round(avg * 60);
+  }
+
+  const singleMatch = time.match(/(\d+)\s*min/);
+  if (singleMatch) return parseInt(singleMatch[1]) * 60;
+
+  return 180;
+}
+
 export type TeaCategory = {
   type: string;
   varieties: TeaVariety[];

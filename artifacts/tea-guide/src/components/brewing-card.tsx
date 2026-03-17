@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
-import { Thermometer, Clock, Droplets, Leaf, Info } from "lucide-react";
+import { Thermometer, Clock, Leaf, Info } from "lucide-react";
 import type { TeaVariety } from "@/lib/tea-data";
+import { parseTimeToSeconds } from "@/lib/tea-data";
+import { SteepTimer } from "@/components/steep-timer";
 
 export function BrewingCard({ variety }: { variety: TeaVariety }) {
+  const timerSeconds = parseTimeToSeconds(variety.time);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
@@ -12,7 +16,6 @@ export function BrewingCard({ variety }: { variety: TeaVariety }) {
       className="w-full"
     >
       <div className="glass-card rounded-2xl overflow-hidden relative">
-        {/* Decorative corner accent */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10" />
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-secondary/10 rounded-tr-full -z-10" />
         
@@ -42,6 +45,13 @@ export function BrewingCard({ variety }: { variety: TeaVariety }) {
               value={variety.amount} 
               subValue="per 8oz cup"
             />
+          </div>
+
+          <div className="border border-border/60 rounded-xl p-6 mb-6 flex flex-col items-center gap-2">
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+              Steep Timer
+            </h4>
+            <SteepTimer initialSeconds={timerSeconds} />
           </div>
 
           <div className="bg-primary/5 border border-primary/10 rounded-xl p-6 relative">
