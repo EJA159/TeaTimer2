@@ -1,0 +1,11 @@
+packages:
+  "framer-motion": "For smooth, premium animations and transitions when revealing the tea brewing instructions."
+
+images:
+  - path: "artifacts/tea-guide/public/images/tea-hero-bg.png"
+    description: "Minimalist abstract watercolour painting of delicate tea leaves and flowing water in warm muted greens, soft beige, and terracotta, calm, elegant, premium aesthetic, cream background, suitable for a web header"
+    aspect_ratio: "16:9"
+
+notes:
+  - "App is purely static, no backend required."
+  - "Using Framer Motion for premium feel."

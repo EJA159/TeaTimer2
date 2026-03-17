@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Tea Brewing Guide"
+version = "1.0.0"
+id = "artifacts/tea-guide"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24136
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/tea-guide run dev"
+
+[services.env]
+PORT = "24136"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/tea-guide", "run", "build"]
+publicDir = "artifacts/tea-guide/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
